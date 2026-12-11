@@ -1,7 +1,11 @@
 {
   "files": [
+    "tutorial.txt",
     "power.txt",
     "customer.txt",
-    "sexual.txt"
+    "sexual.txt",
+    "jita.txt",
+    "white.txt",
+    "gyaku.txt"
   ]
 }
