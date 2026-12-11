@@ -19,6 +19,10 @@
       --p-mid:#11408f;
       --p-bot:#0a2a63;      /* 下端の濃紺 */
       --p-line:#7cc3ff;     /* 内側の細いハイライト */
+
+
+
+
       --p-frame:#04142f;    /* 外枠 */
       --p-stripe:rgba(255,255,255,.16);  /* 斜めのスピードライン */
 
@@ -603,7 +607,8 @@ npx serve .</pre>
   /* assets/scenario/index.json が無い場合に読みにいくファイル名 */
   const SCENARIO_DEFAULT_FILES = ["power.txt", "customer.txt", "sexual.txt"];
 
-  const TYPE_LABEL = { power: "パワハラ", customer: "カスハラ", sexual: "セクハラ" };
+/*ここにラベルを追記*/
+  const TYPE_LABEL = { tutorial: "あそびかた", power: "パワハラ", customer: "カスハラ", sexual: "セクハラ" ,jita:"ジタハラ",white:"ホワハラ",gyaku:"逆パワハラ"};
   /* 文章の中ではきちんとした呼び方を使う */
   const TYPE_LONG  = { power: "パワーハラスメント", customer: "カスタマーハラスメント",
                        sexual: "セクシュアルハラスメント" };
@@ -768,7 +773,7 @@ npx serve .</pre>
   function buildSceneList(){
     const box = $("acc-list");
     box.innerHTML = "";
-    const kinds = ["power", "customer", "sexual"].filter(k => SCENES.some(s => s.type === k));
+    const kinds = ["tutorial","power", "customer", "sexual","jita","gyaku","white"].filter(k => SCENES.some(s => s.type === k));
     $("scene-empty").hidden = kinds.length > 0;
 
     for (const k of kinds) {
@@ -1018,7 +1023,7 @@ npx serve .</pre>
      ポリシー上の収集項目の申告が不要になる。 */
   const CONTACT = {
     /* ★ここに問い合わせ先アドレスを入れてください ★ */
-    mail: "support@example.jp",
+    mail: "game-support@se-project.co.jp",
     subject: "はらシミュ お問い合わせ",
     version: "1.0.0"
   };
