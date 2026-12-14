@@ -3,7 +3,7 @@
 [scene]
 title=残業するな、仕事は終わらせろ
 desc=残業時間の削減を求められる一方で、増え続ける業務。適切な労務管理とジタハラの境界を見極めよう。
-type=power
+type=jita
 bg=assets/bg/office.jpg
 leftimg=assets/chara/boss
 rightimg=assets/chara/staff
@@ -42,7 +42,7 @@ L: 分かりました。|自宅での作業時間も含めて、業務量と納�
 [scene]
 title=働き方改革のしわ寄せ
 desc=部下の残業時間を削減するため、自らの業務負担を増やす課長。適切な労務管理とジタハラの境界を見極めよう。
-type=power
+type=jita
 bg=assets/bg/office.jpg
 leftimg=assets/chara/boss
 rightimg=assets/chara/middle
@@ -82,7 +82,7 @@ L: 分かりました。|部署全体の業務分担や人員配置を見直し�
 [scene]
 title=承認されない残業
 desc=残業の事前承認制度が導入された職場。適切な労働時間の管理と、制度を利用したジタハラの境界を見極めよう。
-type=power
+type=jita
 bg=assets/bg/office.jpg
 leftimg=assets/chara/boss
 rightimg=assets/chara/staff
@@ -123,7 +123,7 @@ R: ありがとうございます。|現在の担当業務と、それぞれに�
 [scene]
 title=残業削減の裏側
 desc=早期退社を推進する職場で増えていく始業前の業務。適切な残業削減と、見えない時間外労働の境界を見極めよう。
-type=power
+type=jita
 bg=assets/bg/office.jpg
 leftimg=assets/chara/boss
 rightimg=assets/chara/staff
@@ -165,7 +165,7 @@ R: ありがとうございます。|始業前に行っている業務の内容�
 [scene]
 title=仕事が遅いのは自己責任
 desc=業務効率の改善と残業削減を求められる社員。適切な業務指導と、サービス残業を強いるジタハラの境界を見極めよう。
-type=power
+type=jita
 bg=assets/bg/office.jpg
 leftimg=assets/chara/boss
 rightimg=assets/chara/staff
