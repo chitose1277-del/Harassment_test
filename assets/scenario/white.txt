@@ -1,13 +1,12 @@
 # ホワイトハラスメント（研修用）
 
 [scene]
-id=power-white-demo-01
 title=優しさが奪う成長の機会
 desc=部下への気遣いも、本人の意思や能力を無視すればハラスメントにつながることがあります。
 type=white
-pack=extra
-left=課長
-right=社員
+bg=assets/bg/office.jpg
+leftimg=assets/chara/boss
+rightimg=assets/chara/staff
 
 L: 最近、体調はいかがですか。|業務量に無理はありませんか。
 ?1 体調を確認することは健康への適切な配慮である。
@@ -42,13 +41,12 @@ L: 分かりました。|現在の業務量と担当できる仕事を一緒に�
 ?2 本人と業務量や担当範囲を検討することは適切である。
 
 [scene]
-id=power-white-demo-02
 title=失敗させないための配慮
 desc=業務上のミスをきっかけに担当業務から外された社員。再発防止のための指導と過剰な配慮の境界を見極めよう。
 type=white
-pack=extra
-left=課長
-right=社員
+bg=assets/bg/office.jpg
+leftimg=assets/chara/boss
+rightimg=assets/chara/staff
 
 L: 先月の資料送付ミスについてですが、原因は確認できましたか。|再発防止策も教えてください。
 ?1 ミスの原因を確認することは再発防止に必要である。
@@ -82,13 +80,12 @@ L: 分かりました。|確認体制を整えた上で、段階的に業務へ�
 ?2 確認体制を設け段階的な復帰を計画することは適切である。
 
 [scene]
-id=power-white-demo-03
 title=本人不在の気遣い
 desc=社員の体調を心配するあまり、本人に相談せず業務を調整する上司。適切な配慮と過度な保護の境界を見極めよう。
 type=white
-pack=extra
-left=課長
-right=社員
+bg=assets/bg/office.jpg
+leftimg=assets/chara/boss
+rightimg=assets/chara/staff
 
 L: 昨日は少し疲れているように見えましたね。|体調はいかがですか。
 ?1 観察した様子を伝えること自体は問題ではない。
@@ -122,13 +119,12 @@ L: そうだったのですね。|今後は業務量を変更する前に、あ�
 R: ありがとうございます。必要な配慮についても、その都度相談させてください。
 
 [scene]
-id=power-white-demo-04
 title=守られる立場のままで
 desc=管理職への昇進を希望する社員。負担への気遣いと、過剰な配慮によるキャリア形成の妨害を見極めよう。
 type=white
-pack=extra
-left=課長
-right=社員
+bg=assets/bg/office.jpg
+leftimg=assets/chara/boss
+rightimg=assets/chara/staff
 
 R: 来年度の管理職候補者について、少し相談させていただけませんか。|必要なことは相談しながら進めたいです。
 ?1 キャリアについて相談することは正当である。
@@ -162,13 +158,12 @@ L: 分かりました。|昇進の基準と今後のキャリアについて、�
 ?2 昇進基準と本人の希望を改めて確認することは適切である。
 
 [scene]
-id=power-white-demo-05
 title=傷つけないための人事評価
 desc=部下を傷つけないように指導や評価を避ける上司。適切な気遣いと、社員の待遇に不利益をもたらすホワハラの境界を見極めよう。
 type=white
-pack=extra
-left=課長
-right=社員
+bg=assets/bg/office.jpg
+leftimg=assets/chara/boss
+rightimg=assets/chara/staff
 
 L: 今期の人事評価について説明します。|日頃の業務には真面目に取り組んでいますね。
 ?1 人事評価の説明は適切な管理業務である。
@@ -201,4 +196,3 @@ L: そうですね。|これまでの業務実績と評価基準を照らし合�
 ?2 実績と評価基準を照合して見直すことは適切である。
 R: ありがとうございます。|今後は改善点についても率直に教えていただきたいです。
 ?2 率直なフィードバックを求めることは正当である。
- 
