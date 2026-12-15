@@ -39,8 +39,8 @@ start-mac.command              ローカル確認用
 
 1. `assets/scenario/` に新しい .txt を置く
 2. `index.json` の `files` に、そのファイル名を1行足す
-
-index.html は触りません。
+3.`index.html` の865行目の`kinds`にファイル名を足す
+4.`index_html`の648行目の`TYPE_LABEL`にラベルを追記
 
 ## アセットの差し替え
 
