@@ -129,7 +129,7 @@ desc=年下の女性主任に反発するベテラン社員。経験に基づく
 type=gyaku
 bg=assets/bg/office.jpg
 leftimg=assets/chara/boss
-rightimg=assets/chara/middle_f
+rightimg=assets/chara/middlef
 
 R: 今日の会議では、今後の業務分担について確認します。|議事録の作成をお願いできますか。
 ?1 会議の目的を共有する通常の業務会話である。
