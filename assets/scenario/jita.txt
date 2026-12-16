@@ -7,6 +7,8 @@ type=jita
 bg=assets/bg/office.jpg
 leftimg=assets/chara/boss
 rightimg=assets/chara/staff
+left=部長
+right=課長
 
 L: 今月から残業時間の削減を徹底します。|原則として19時までに退社してください。
 ?1 長時間労働を防ぐための残業削減方針自体は適切な労務管理である。
