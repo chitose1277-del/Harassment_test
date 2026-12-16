@@ -7,6 +7,8 @@ type=gyaku
 bg=assets/bg/office.jpg
 leftimg=assets/chara/rstaff
 rightimg=assets/chara/rboss
+left=社員
+right=課長
 
 R: 昨日お願いした取引先への回答ですが、まだ対応されていませんね。|何か問題がありましたか。
 ?1 未対応の案件について事実を確認することは適切な進捗管理である。
@@ -48,6 +50,8 @@ type=gyaku
 bg=assets/bg/office.jpg
 leftimg=assets/chara/rstaff
 rightimg=assets/chara/rboss
+left=社員
+right=課長
 
 R: 来月から新規案件を担当していただきます。|これまでの経験を生かせる業務だと考えています。
 ?1 担当変更を伝えること自体は通常の業務管理である。
@@ -89,6 +93,8 @@ type=gyaku
 bg=assets/bg/office.jpg
 leftimg=assets/chara/rstaff
 rightimg=assets/chara/rboss
+left=社員
+right=課長
 
 L: 昨日、部長に相談したいと伝えましたが、なぜ不在だと教えてくれなかったのですか。
 ?1 情報共有の不足について説明を求める正当な質問である。
@@ -130,6 +136,8 @@ type=gyaku
 bg=assets/bg/office.jpg
 leftimg=assets/chara/boss
 rightimg=assets/chara/middlef
+left=ベテラン社員
+right=女性主任
 
 R: 今日の会議では、今後の業務分担について確認します。|議事録の作成をお願いできますか。
 ?1 会議の目的を共有する通常の業務会話である。
@@ -171,6 +179,8 @@ type=gyaku
 bg=assets/bg/office.jpg
 leftimg=assets/chara/rstaff
 rightimg=assets/chara/rboss
+left=社員
+right=課長
 
 L: 新しいオフィスの座席配置図を確認しました。|私の席が記載されていないのですが、どういうことでしょうか。
 ?1 座席配置を確認する通常の業務会話である。
