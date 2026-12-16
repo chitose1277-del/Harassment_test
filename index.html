@@ -686,13 +686,10 @@ npx serve .</pre>
   /* assets/scenario/index.json が無い場合に読みにいくファイル名 */
   const SCENARIO_DEFAULT_FILES = ["power.txt", "customer.txt", "sexual.txt"];
 
-  const TYPE_LABEL = { tutorial: "あそびかた", power: "パワハラ", customer: "カスハラ",
-                       sexual: "セクハラ", mata: "マタハラ", ikuji: "育児・介護" };
+  const TYPE_LABEL = {   const TYPE_LABEL = { tutorial: "あそびかた", power: "パワハラ", customer: "カスハラ", sexual: "セクハラ" ,jita:"ジタハラ",white:"ホワハラ",gyaku:"逆パワハラ"}; };
   /* 文章の中ではきちんとした呼び方を使う */
   const TYPE_LONG  = { power: "パワーハラスメント", customer: "カスタマーハラスメント",
-                       sexual: "セクシュアルハラスメント",
-                       mata: "妊娠・出産等に関するハラスメント",
-                       ikuji: "育児休業等に関するハラスメント" };
+                       sexual: "セクシュアルハラスメント"  };
 
   const loadErrors = [];
 
@@ -880,7 +877,7 @@ npx serve .</pre>
   function buildSceneList(){
     const box = $("acc-list");
     box.innerHTML = "";
-    const kinds = ["tutorial", "power", "customer", "sexual", "mata", "ikuji"]
+    const kinds = ["tutorial","power", "customer", "sexual","jita","gyaku","white"]
                     .filter(k => SCENES.some(s => s.type === k));
     $("scene-empty").hidden = kinds.length > 0;
 
