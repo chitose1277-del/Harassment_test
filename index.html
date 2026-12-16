@@ -4,6 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>パワハラシミュレータ</title>
+  <!-- 企業版の受講URL（/t/<トークン>）で開かれたとき用。
+       このページの中の assets は全部相対パスなので、/t/xxxx の下で開くと
+       ブラウザが /t/assets/... を見にいって全滅する。
+       以降のタグが読まれる前に <base> を差し込んで、アプリの置き場所に戻す。
+       この script は必ず最初の link より前に置くこと。 -->
+  <script>
+    (function () {
+      try {
+        var m = location.pathname.match(/^(.*?)\/t\/[A-Za-z0-9_-]{8,64}\/?$/);
+        if (!m) return;
+        var b = document.createElement("base");
+        b.setAttribute("href", (m[1] || "") + "/");
+        document.head.appendChild(b);
+      } catch (e) { /* 失敗しても通常版は動くので黙って進む */ }
+    })();
+  </script>
   <!-- フォントは同梱。機内モードでも見出しと台詞が崩れないようにするため -->
   <link href="assets/font/shippori-mincho.css" rel="stylesheet">
   <link href="assets/font/notosansjp-900.css" rel="stylesheet">
@@ -19,10 +35,6 @@
       --p-mid:#11408f;
       --p-bot:#0a2a63;      /* 下端の濃紺 */
       --p-line:#7cc3ff;     /* 内側の細いハイライト */
-
-
-
-
       --p-frame:#04142f;    /* 外枠 */
       --p-stripe:rgba(255,255,255,.16);  /* 斜めのスピードライン */
 
@@ -581,6 +593,73 @@ npx serve .</pre>
     right:    "assets/chara/staff",
   };
 
+  /* ---------- 企業版（Web）との接続 ----------
+     受講用URL（?t=... または /t/... ）で開かれたときだけ有効になる。
+     トークンが無ければ、これまで通り assets/scenario/ を読むだけで、
+     送信も一切行わない。ストア版と Web 版で同じファイルを使い回すための作り。 */
+  const Corp = (() => {
+    let token = "", base = "api/";
+    try {
+      token = (new URLSearchParams(location.search).get("t") || "").trim();
+      /* /t/<token> の形で開かれた場合、相対パスのままだと /t/api/... を見に行って
+         しまうので、アプリの置き場所まで戻してから api/ を付ける */
+      const m = location.pathname.match(/^(.*?)\/t\/([A-Za-z0-9_-]{8,64})\/?$/);
+      if (m) { if (!token) token = m[2]; base = (m[1] || "") + "/api/"; }
+    } catch (e) { token = ""; }
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(token)) token = "";
+
+    const KEY = "pending";                  /* 送信できなかった受講記録 */
+    const api = p => base + p;
+
+    function queue(rec){
+      try {
+        const a = JSON.parse(localStorage.getItem(KEY) || "[]");
+        a.push(rec);
+        localStorage.setItem(KEY, JSON.stringify(a.slice(-20)));
+      } catch (e) { /* 保存できなくても遊びは止めない */ }
+    }
+
+    async function post(rec){
+      const r = await fetch(api("complete"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(rec),
+        keepalive: true,
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+    }
+
+    return {
+      get on(){ return !!token; },
+
+      /* 解放されているシナリオだけが返る。静的ファイルは読まない。
+         有料パックを assets/ に置くと URL を直接叩かれるため、必ずここを通す */
+      async loadScenario(){
+        const r = await fetch(api("scenario") + "?t=" + encodeURIComponent(token),
+                              { cache: "no-cache" });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return await r.text();
+      },
+
+      /* 受講の記録。送信に失敗しても画面は止めず、次回の起動で送り直す。
+         研修記録が落ちるのは致命的なので、取りこぼさないようにしている */
+      complete(rec){
+        if (!token) return;
+        rec.t = token;
+        post(rec).catch(() => queue(rec));
+      },
+      async flush(){
+        if (!token) return;
+        let a = [];
+        try { a = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return; }
+        if (!a.length) return;
+        const rest = [];
+        for (const rec of a) { try { await post(rec); } catch (e) { rest.push(rec); } }
+        try { localStorage.setItem(KEY, JSON.stringify(rest)); } catch (e) {}
+      },
+    };
+  })();
+
   /* 表情差分が無ければ _normal に、それも無ければ非表示に落とす */
   function setChara(el, base, face){
     if (!base) { el.style.visibility = "hidden"; return; }
@@ -607,11 +686,13 @@ npx serve .</pre>
   /* assets/scenario/index.json が無い場合に読みにいくファイル名 */
   const SCENARIO_DEFAULT_FILES = ["power.txt", "customer.txt", "sexual.txt"];
 
-/*ここにラベルを追記*/
-  const TYPE_LABEL = { tutorial: "あそびかた", power: "パワハラ", customer: "カスハラ", sexual: "セクハラ" ,jita:"ジタハラ",white:"ホワハラ",gyaku:"逆パワハラ"};
+  const TYPE_LABEL = { tutorial: "あそびかた", power: "パワハラ", customer: "カスハラ",
+                       sexual: "セクハラ", mata: "マタハラ", ikuji: "育児・介護" };
   /* 文章の中ではきちんとした呼び方を使う */
   const TYPE_LONG  = { power: "パワーハラスメント", customer: "カスタマーハラスメント",
-                       sexual: "セクシュアルハラスメント" };
+                       sexual: "セクシュアルハラスメント",
+                       mata: "妊娠・出産等に関するハラスメント",
+                       ikuji: "育児休業等に関するハラスメント" };
 
   const loadErrors = [];
 
@@ -619,6 +700,14 @@ npx serve .</pre>
      index.json に {"files":[...]} があればその順で、無ければ既定のファイル名で。
      DLC を追加するときは、txt を置いて index.json に1行足すだけで済みます。 */
   async function loadScenarioText(){
+    /* 受講用URLで開かれたときは、解放されている分だけをAPIから受け取る */
+    if (Corp.on) {
+      try { return await Corp.loadScenario(); }
+      catch (e) {
+        loadErrors.push("受講用データを取得できませんでした … " + ((e && e.message) || ""));
+        return "";
+      }
+    }
     let files = SCENARIO_DEFAULT_FILES;
     try {
       const r = await fetch(ASSET.scenario + "index.json", { cache: "no-cache" });
@@ -662,7 +751,7 @@ npx serve .</pre>
       if (!line || line[0] === "#") continue;
       if (line === "[scene]") {
         if (cur) scenes.push(cur);
-        cur = { title: "", desc: "", left: "上司", right: "部下", type: "power",
+        cur = { id: "", title: "", desc: "", left: "上司", right: "部下", type: "power",
                 bg: "", leftimg: "", rightimg: "", lines: [] };
         continue;
       }
@@ -687,6 +776,7 @@ npx serve .</pre>
       if (eq > 0) {
         const k = line.slice(0, eq).trim(), v = line.slice(eq + 1).trim();
         if (k === "title") cur.title = v;
+        else if (k === "id") cur.id = v;
         else if (k === "type") cur.type = v;
         else if (k === "desc") cur.desc = v;
         else if (k === "left") cur.left = v;
@@ -698,6 +788,12 @@ npx serve .</pre>
     }
     if (cur) scenes.push(cur);
     return scenes.filter(s => s.lines.length);
+  }
+
+  /* 受講記録で指すシナリオの識別子。シナリオ側に id= があればそれを使い、
+     無ければ種類とタイトルから作る（タイトルを変えると別物になる点に注意） */
+  function sceneId(s){
+    return s.id || (s.type + "/" + (s.title || ""));
   }
 
   function countBad(scene){
@@ -730,6 +826,16 @@ npx serve .</pre>
 
   function showLoadError(){
     const fileProto = location.protocol === "file:";
+    if (Corp.on) {
+      /* 受講者に python のコマンドを見せても仕方がないので、別の文面にする */
+      $("err-msg").textContent =
+        "受講用のURLが正しくないか、受講期間が終了している可能性があります。"
+        + "お手数ですが、ご担当者にご確認ください。";
+      $("err-hint").hidden = true;
+      $("err-detail").textContent = loadErrors.join("\n") || "受講データが0件でした。";
+      show("s-error");
+      return;
+    }
     $("err-msg").textContent = fileProto
       ? "index.html をブラウザで直接開いた場合、ブラウザの制限により "
         + "assets フォルダの中身を読み込めません。簡易サーバー経由で開いてください。"
@@ -745,6 +851,7 @@ npx serve .</pre>
   (async function boot(){
     const t0 = Date.now();
     SCENES = parseScenarios(await loadScenarioText());
+    Corp.flush();          /* 前回送れなかった受講記録を送り直す */
     /* 会社のロゴが一瞬だけ光って消えると落ち着かないので、最低 900ms は出す */
     setTimeout(() => {
       if (!SCENES.length) { showLoadError(); return; }
@@ -773,7 +880,8 @@ npx serve .</pre>
   function buildSceneList(){
     const box = $("acc-list");
     box.innerHTML = "";
-    const kinds = ["tutorial","power", "customer", "sexual","jita","gyaku","white"].filter(k => SCENES.some(s => s.type === k));
+    const kinds = ["tutorial", "power", "customer", "sexual", "mata", "ikuji"]
+                    .filter(k => SCENES.some(s => s.type === k));
     $("scene-empty").hidden = kinds.length > 0;
 
     for (const k of kinds) {
@@ -1014,6 +1122,12 @@ npx serve .</pre>
     fillReview("r-hit", "r-hit-box", stats.hit);
     fillReview("r-missed", "r-missed-box", stats.missed);
 
+    /* 受講用URLで開かれているときだけ記録を送る。待たない（画面を止めないため） */
+    Corp.complete({
+      scenario: sceneId(scene),
+      total: stats.total, found: stats.found, wrong: stats.wrong,
+    });
+
     show("s-result");
   }
 
@@ -1022,7 +1136,6 @@ npx serve .</pre>
      渡すだけにしている。利用者の入力を預からないので、送信の同意やプライバシー
      ポリシー上の収集項目の申告が不要になる。 */
   const CONTACT = {
-    /* ★ここに問い合わせ先アドレスを入れてください ★ */
     mail: "game-support@se-project.co.jp",
     subject: "はらシミュ お問い合わせ",
     version: "1.0.0"
@@ -1380,7 +1493,7 @@ npx serve .</pre>
     $("promo-h").textContent = rate >= 80 ? "ほかの場面でも見抜けますか"
                                           : "別の場面も試してみませんか";
     /* 遊んだ種類を前提にした書き方にしない。ほかに収録している種類だけを挙げる */
-    const others = ["power", "customer", "sexual"]
+    const others = ["power", "customer", "sexual", "mata", "ikuji"]
       .filter(k => k !== (scene && scene.type) && SCENES.some(s => s.type === k))
       .map(k => TYPE_LONG[k]);
     $("promo-p").textContent =
