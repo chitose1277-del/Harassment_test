@@ -1348,22 +1348,28 @@ npx serve .</pre>
       });
     });
 
-    function unlock(){
+       function unlock(){
       if (unlocked) return;
+      /* 消音中に解錠しても意味がない。音を戻したときの操作で解錠する。
+         ここを通すと、ミュートを押しただけで全音源が鳴ってしまう */
+      if (!on) return;
       unlocked = true;
       NAMES.forEach(n => pool[n].forEach(a => {
+        /* iOS と Android の WebView は volume を無視する（音量はシステム側が持つ）。
+           muted なら効くので、黙らせるのはこちらを使う */
         const v = a.volume;
+        a.muted = true;
         a.volume = 0;
+        const fin = () => { a.pause(); a.currentTime = 0; a.muted = false; a.volume = v; };
         const p = a.play();
-        if (p && p.then) {
-          p.then(() => { a.pause(); a.currentTime = 0; a.volume = v; })
-           .catch(() => { a.volume = v; });
-        } else { a.volume = v; }
+        if (p && p.then) p.then(fin).catch(() => { a.muted = false; a.volume = v; });
+        else fin();
       }));
     }
-    document.addEventListener("touchend", unlock, { once: true, passive: true });
-    document.addEventListener("click", unlock, { once: true });
-
+    /* once を付けない。消音のまま最初の操作をした場合、
+       そのときは解錠を見送るので、次の操作で改めて試す必要がある */
+    document.addEventListener("touchend", unlock, { passive: true });
+    document.addEventListener("click", unlock);
     return {
       get on(){ return on; },
       play(name){
@@ -1434,15 +1440,20 @@ npx serve .</pre>
        呼ばないと鳴らない。setTimeout を1つ挟むだけでジェスチャー扱いが切れる。
        しかも解錠は Audio 要素ごとに必要で、効果音を解錠しても BGM は別扱い。
        そこで最初の操作で一度だけ無音再生して解錠し、そのあと画面に合わせ直す。 */
-    function unlock(){
+       function unlock(){
       if (unlocked || dead) return;
+      /* volume は iOS / Android の WebView では無視されるので muted も併用する。
+         解錠が済んだら muted を外す。音量は 0 のままなので、
+         このあと forScreen がフェードインさせるまで鳴らない */
+      el.muted = true;
       el.volume = 0;
       const p = el.play();
       if (p && p.then) {
-        p.then(() => { unlocked = true; api.forScreen(currentScreen); })
-         .catch(() => {});           /* まだ鳴らせない。次のタップでもう一度試す */
+        p.then(() => { unlocked = true; el.muted = false; api.forScreen(currentScreen); })
+         .catch(() => { el.muted = false; });   /* まだ鳴らせない。次のタップでもう一度試す */
       } else {
         unlocked = true;
+        el.muted = false;
         api.forScreen(currentScreen);
       }
     }
